@@ -48,7 +48,8 @@ Ejecutar las notebooks en el siguiente orden:
 - 06_modelos_preentrenados.ipynb
 - 07_modelado_de_topicos_Bertopic.ipynb
 - 08_comparacion_y_conclusiones.ipynb
-Cada notebook utiliza los resultados generados en la etapa anterior utilizando la instruccion %run
+Cada notebook utiliza los resultados generados en la etapa anterior utilizando la instruccion %run. Por eso, los nombres de archivos y variables deben mantenerse consistentes.
+
 <img width="540" height="906" alt="AdobeExpressPhotos_ea55d667fc1a408cb870f79f0e15762b_CopyEdited" src="https://github.com/user-attachments/assets/4b6fad6d-66e9-48ae-aace-40219a9d095f" />
 
 ### Explicación de la estructura de archivos ###
@@ -64,11 +65,19 @@ Notebooks:<br />
 <br />
 02_eda.ipynb: Se desarrolló el análisis exploratorio del conjunto de datos mediante estadísticas descriptivas y visualizaciones, con el objetivo de comprender las características generales del corpus antes del modelado.
 Entre los análisis realizados se incluyen:
-- Distribución de clases.
-- Longitud de tweets.
-- Cantidad de palabras por tweet.
-- Frecuencia de términos.
-- Nube de palabras.<br />
+- Distribución de la variable objetivo
+- Boxplot de Longitud de tweet por sentimiento
+- Boxplot de Cantidad de palabras por sentimiento
+- Palabras mas Frcuentes por Sentimiento
+- WordCloud por sentimiento
+- Top 15 de palabras mas frecuentes (expcluyendo terminos tipicos) por sentimiento
+- Top 20 de Hashtags
+- Hashtags por sentimiento
+- Top 20 de Usuarios mencionados
+- Comparacion de Signos de puntuacion (exclamacion, Interrogacion) con sentimiento
+- Usuarios mas activos
+- Usuarios más activos vs sentiemientos
+- Histograma de cantidad de palabras<br />
 <br />
 03_procesamiento_TF-IDF_similitud_coseno.ipynb: Se aplicaron técnicas de limpieza y normalización de texto:
 - Conversión a minúsculas.
@@ -105,7 +114,6 @@ Se compararon:
 - Regresión Logística.
 - TextBlob.
 - Groq.
-Además, se integraron los hallazgos obtenidos mediante BERTopic.
 
 ### Resumen de los experimentos realizados, pruebas, intentos y cambios tomados a lo largo del desarrollo ###
 Inicialmente se realizó una inspección del dataset para verificar la existencia de valores nulos, registros duplicados y posibles inconsistencias<br />
@@ -120,8 +128,18 @@ Finalmente se consolidaron todos los experimentos realizados en una comparación
 
 ### Conclusiones ###
 
-Este proyecto permitió comparar distintos enfoques para el análisis de sentimiento sobre el dataset mediante técnicas de NLP y Machine Learning. El análisis exploratorio mostró una distribución equilibrada entre las clases e identificó patrones relevantes en el lenguaje utilizado por los usuarios.<br />
-La representación mediante TF-IDF resultó adecuada para la clasificación de textos, lo que fue validado a través del análisis de Similitud Coseno, donde los tweets más similares compartían temáticas y expresiones relacionadas.<br />
-Entre los modelos supervisados, tanto Naive Bayes como Regresión Logística obtuvieron resultados satisfactorios, destacándose la Regresion Logistica por su mejor desempeño en general. Asimismo, las matrices de confusión permitieron comprender con mayor detalle los errores de clasificación y las limitaciones de cada modelo.<br />
-Por su parte, TextBlob y Groq demostraron una mayor capacidad para interpretar el contexto y las relaciones semánticas presentes en los textos. Finalmente, BERTopic complementó el análisis al identificar los principales temas discutidos en el corpus.<br />
+Este proyecto permitió comparar distintos enfoques para el análisis de sentimiento sobre el dataset mediante técnicas de NLP y Machine Learning. 
+la ampliacion del análisis exploratorio permitió relacionar directamente las distintas características con la variable objetivo. Aunque la longitud de los tweets es similar entre clases, el análisis de palabras frecuentes, hashtags, signos y usuarios muestra patrones útiles para comprender cómo se expresan los sentimientos en el dataset.<br />
+<br />
+Entre los modelos supervisados, tanto Naive Bayes (**80,31% en Train y 79,61% en Test**) como Regresión Logística (**82,70% en Train y 81,76% en Test**) obtuvieron resultados satisfactorios, destacándose la Regresion Logistica por su mejor desempeño en general. Asimismo, las matrices de confusión permitieron comprender con mayor detalle los errores de clasificación y las limitaciones de cada modelo.<br />
+<br />
+Por su parte, TextBlob y Groq demostraron una mayor capacidad para interpretar el contexto y las relaciones semánticas presentes en los textos.<br />
+Finalmente, BERTopic complementó el análisis al identificar los principales temas recurrentes y relacionarlos con la polaridad, aportando una interpretación temática que las métricas de clasificación por sí solas no proporcionan.<br />
+<br />
+
 En conjunto, los resultados muestran que los modelos tradicionales constituyen una solución eficiente y reproducible para el análisis de sentimiento, mientras que los modelos basados en LLM ofrecen una comprensión más profunda del lenguaje y del contexto de los mensajes.
+
+### Limitaciones ###
+
+- La fecha original no pudo incorporarse al análisis temporal final porque la conversión produjo valores faltantes; una mejora futura es conservar la cadena original y parsear explícitamente la zona horaria del formato original.
+- La evaluación de Groq depende del tamaño y composición de las muestras, además de la disponibilidad y costo de la API.
